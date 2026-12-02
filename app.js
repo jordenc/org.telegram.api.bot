@@ -269,7 +269,7 @@ class App extends Homey.App {
 
 		await this.unregister_webhook();
 
-		if (!this.homey.env.CLIENT_ID || !this.homey.env.CLIENT_SECRET) {
+		if (!Homey.env.CLIENT_ID || !Homey.env.CLIENT_SECRET) {
 			this.log('Missing env.json, receiving messages through the shared bot will not work.');
 			return;
 		}
@@ -284,7 +284,7 @@ class App extends Homey.App {
 			chat_ids: this.get_chat_ids()
 		};
 
-		this.webhook = await this.homey.cloud.createWebhook(this.homey.env.CLIENT_ID, this.homey.env.CLIENT_SECRET, data);
+		this.webhook = await this.homey.cloud.createWebhook(Homey.env.CLIENT_ID, Homey.env.CLIENT_SECRET, data);
 		this.webhook.on('message', args => {
 			this.handle_update(args ? args.body : null).catch(error => this.error('Handling incoming message failed:', error.message));
 		});
